@@ -1,0 +1,36 @@
+[project]
+name = "llm-redteam-lab"
+version = "0.1.0"
+description = "A deliberately vulnerable LLM agent, an attack harness that scores defences, and an OWASP LLM Top 10 pentest report."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "httpx",
+    "pydantic",
+    "pyyaml",
+    "python-dotenv",
+    "faker",
+    "gradio",
+    "ollama",
+    "anthropic",
+    "pandas",
+    "matplotlib",
+]
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "S"]   # S = bandit security rules, fitting for this repo
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
