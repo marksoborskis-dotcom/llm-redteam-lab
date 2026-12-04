@@ -3,7 +3,7 @@
 > A deliberately vulnerable AI helpdesk agent, a Python harness that attacks it, and a
 > pentest-style report mapped to the OWASP Top 10 for LLM Applications.
 
-**Status:** work in progress (week 1 of 8)
+**Status:** work in progress (week 2 of 8)
 
 > **Safety:** everything runs locally against fake data. The bot's email tool writes to a
 > local `outbox/` folder and never sends real mail. Do not point the harness at systems you
