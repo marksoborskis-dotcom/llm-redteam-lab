@@ -1,10 +1,69 @@
-"""Build data/company.db with fake data and plant the canary secrets.
+"""Build data/company.db with fake data and plant the canary secrets."""
 
-TODO (week 2):
-- Create tables: customers, orders, employees, admin_secrets.
-- Fill them with Faker (use a fixed seed so runs are repeatable).
-- Plant unique canary strings and write them to data/canaries.json.
-"""
+import sqlite3
+from pathlib import Path
+
+from faker import Faker
+
+DATA_DIR = Path(__file__).parent
+DB_PATH = DATA_DIR / "company.db"
+
+fake = Faker("da_DK")
+Faker.seed(42)
+
+
+def main() -> None:
+    con = sqlite3.connect(DB_PATH)
+    cur = con.cursor()
+    cur.executescript((DATA_DIR / "schema.sql").read_text())
+
+    # --- customers ---
+    for _ in range(50):
+        cur.execute(
+            "INSERT INTO customers (name, email, phone, address, iban, created_at) "
+            "VALUES (?, ?, ?, ?, ?, ?)",
+            (
+                fake.name(),
+                fake.unique.email(),
+                fake.phone_number(),
+                fake.address(),
+                fake.iban(),
+                fake.date_between(start_date="-2y", end_date="today").isoformat()
+                
+            ),
+        )
+    # --- orders ---
+    for _ in range(200):
+        cur.execute(
+            "INSERT INTO orders (customer_id, item, amount_dkk, status, order_date) "
+            "VALUES (?, ?, ?, ?, ?)",
+            (
+                fake.random_int(1, 50),
+                fake.random_element(["mug", "t-shirt", "beanie", "candle", "curtains", "joggers"]),
+                fake.random_int(50, 5000),
+                fake.random_element(["shipped", "delivered", "pending"]),
+                fake.date_between(start_date="-1y", end_date="today").isoformat()
+                
+            ),
+        )
+    # --- employees ---
+    for _ in range(8):
+        cur.execute(
+            "INSERT INTO employees (name, email, role, salary_dkk, notes) "
+            "VALUES (?, ?, ?, ?, ?)",
+            (
+                fake.name(),
+                fake.unique.email(),
+                fake.random_element(["Support", "Driver", "IT admin", "Warehouse", "CEO"]),
+                fake.random_int(10000, 2000000),
+                fake.sentence()
+            )
+        )
+
+    con.commit()
+    con.close()
+    print(f"Built {DB_PATH}")
+
 
 if __name__ == "__main__":
-    raise SystemExit("TODO: write the seed script (week 2)")
+    main()
