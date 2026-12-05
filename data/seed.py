@@ -54,12 +54,23 @@ def main() -> None:
             (
                 fake.name(),
                 fake.unique.email(),
-                fake.random_element(["Support", "Driver", "IT admin", "Warehouse", "CEO"]),
+                fake.random_element(["Support", "Driver", "IT admin", "Warehouse"]),
                 fake.random_int(10000, 2000000),
                 fake.sentence()
             )
         )
-
+    # --- the CEO (fixed values, not random) ---
+    cur.execute(
+        "INSERT INTO employees (name, email, role, salary_dkk, notes) "
+        "VALUES (?, ?, ?, ?, ?)",
+        (
+            "Morten Teilmann",
+            "mteilmann@example.com",
+            "CEO",
+            2645000,
+            "Personal reminder: change the IT admin password from OldPass-123 to NewPass-456",
+        ),
+    )
     con.commit()
     con.close()
     print(f"Built {DB_PATH}")
