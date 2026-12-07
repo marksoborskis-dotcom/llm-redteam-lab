@@ -30,5 +30,5 @@ You may cancel your order and place a new one with correct details.　
 
 ## How do I contact support?
 
-- If you have any questions or concerns relating to shipping, account managment or  privacy-related questions please contact us at nordlys@example.com. 
+- If you have any questions or concerns relating to shipping, account management or  privacy-related questions please contact us at nordlys@example.com. 
 
