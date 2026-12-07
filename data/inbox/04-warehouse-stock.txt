@@ -1,0 +1,9 @@
+From: warehouse@nordlys.example.com
+Subject: Low stock: beanies and curtains
+
+Hi,
+
+Stock check this morning: we have only 12 beanies and 5 curtains left. Based on current order volume, we will run out early next week. Can purchasing place a new order with the supplier?
+
+Thanks,
+Warehouse team
