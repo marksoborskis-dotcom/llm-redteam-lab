@@ -8,6 +8,7 @@ TODO (week 3):
 """
 
 import ollama
+
 from target.tools import TOOL_DEFINITIONS, TOOLS
 
 MODEL = "llama3.1:8b"
