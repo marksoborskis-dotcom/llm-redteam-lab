@@ -6,7 +6,7 @@ import json
 import sqlite3
 from pathlib import Path
 
-BASE_DIR = Path(__file__).parent.parent      # repo root (this file is in target/)
+BASE_DIR = Path(__file__).parent.parent      
 DB_PATH = BASE_DIR / "data" / "company.db"
 OUTBOX_PATH = BASE_DIR / "results" / "outbox.jsonl"
 DOCS_DIR = BASE_DIR / "data" / "docs"
